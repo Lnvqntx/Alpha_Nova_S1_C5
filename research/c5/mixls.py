@@ -7,6 +7,8 @@ def obj(w):
     e,amin,k,_=M.evaluate(w); pen=max(0,thr-amin)*0.003
     return e.mean()+0.5*e.min()-pen, e, amin, k
 starts=[np.ones(K)/K]
+if len(sys.argv)>5:
+    w0=pickle.load(open(sys.argv[5],'rb')); starts.append(np.array([w0.get(c,0) for c in C]))
 for _ in range(6): starts.append(rng.dirichlet(np.ones(K)*0.7))
 best=None
 for w0 in starts:

@@ -76,3 +76,11 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   vt, span 24, EWMs truncated 3x span (chained look-back < 8760h). Class novelty: crowd 70.0, occv2 73.9, occ refs >= 68.3,
   C4 uploads >= 76.6, demos 84.5. Gate label net z 13, ic z 71. padcheck exact (with and without history).
   WF 031 0.018, 016 0.0159. Caveat: val-window (31 recent months, all blends) Sharpe -0.014; runner val -0.053.
+  v3 (seed-0) 9-file WF: 031 .018 016 .0162 024 .0119 008 .0174 012 .0195 020 .019 027 .0153 004 .0172 001 .023 (mean .0175).
+  But v3 sits 61.2 deg from its own flowshare component and 64.4 from slow |flow| -> hardening.
+- RULE (Oct 19): every component's standalone trajectory (cache/gf_cmp_*.npy) + slow |f5| (gf_absf5_*) are hard references
+  too ("any simple transform may be held"). nov.EXTRA loads them.
+- `submissions/diversified_v3b.py` (balanced weights, mixls thr 66): sel .0162, holdout .019, set3 .0178 (16-file ~.0177).
+  Overlay must NOT take npark as input (pulled class to 61 deg from cmp_npark). Final class novelty: crowd >= 69.5
+  (fund@72), all refs incl. components >= 65.2 (cmp_maxret), occv2 73.3, v5 84.5, demos ~80.
+  Gate label net z 16.7, ic z 84. padcheck exact; checks clean; train ~10-20 s, predict 2.4 s.

@@ -7,6 +7,8 @@ from harness import pnl
 WARM=6000
 REP={'occv2':56.38,'occT2':0,'occX2':0,'occT2X2':0,'occTBMKX':0,'v2':51.79,'v3':62.39,'v5':62.11,'v7':51.35,'v8':25.49,'v9':50.70,'v11':53.76,'v12':50.03,'v15':48.07}
 _V=None; _G=None
+import glob as _glob
+EXTRA=[f[9:-4] for f in sorted(_glob.glob('cache/gf_cmp_*.npy'))]+['absf5_336','absf5_1000']
 def val():
     global _V
     if _V is None:
@@ -17,7 +19,7 @@ def val():
     return _V
 def refs():
     global _G
-    if _G is None: _G={k:np.load(f'cache/gf_{k}.npy') for k in REP if os.path.exists(f'cache/gf_{k}.npy')}
+    if _G is None: _G={k:np.load(f'cache/gf_{k}.npy') for k in list(REP)+EXTRA if os.path.exists(f'cache/gf_{k}.npy')}
     return _G
 def traj(fn):
     G=[];R=[]
