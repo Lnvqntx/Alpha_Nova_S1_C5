@@ -84,3 +84,5 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   Overlay must NOT take npark as input (pulled class to 61 deg from cmp_npark). Final class novelty: crowd >= 69.5
   (fund@72), all refs incl. components >= 65.2 (cmp_maxret), occv2 73.3, v5 84.5, demos ~80.
   Gate label net z 16.7, ic z 84. padcheck exact; checks clean; train ~10-20 s, predict 2.4 s.
+  Final class 9-file WF: 031 .015 016 .0142 024 .0127 008 .0162 012 .0195 020 .0159 027 .0128 004 .0194 001 .0216 (mean .0164).
+  Delivered Oct 19 night for upload with "Check novelty first" (9 checks left).
