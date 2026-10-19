@@ -1,6 +1,6 @@
 import pandas as pd, numpy as np, sys
 d='data/train/'
-for p in range(1,32):
+for p in range(int(sys.argv[1]) if len(sys.argv)>1 else 1,32):
     P=f'{p:03d}'
     F=pd.read_parquet(f'{d}{P}.small.features.parquet'); R=pd.read_parquet(f'{d}{P}.small.returns.parquet'); T=pd.read_parquet(f'{d}{P}.small.target.parquet'); D=pd.read_parquet(f'{d}{P}.small.dispersion.parquet')['dispersion'].values
     tick=sorted(R.columns,key=lambda c:int(c.split('.')[-1]))
