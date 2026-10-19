@@ -86,3 +86,13 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   Gate label net z 16.7, ic z 84. padcheck exact; checks clean; train ~10-20 s, predict 2.4 s.
   Final class 9-file WF: 031 .015 016 .0142 024 .0127 008 .0162 012 .0195 020 .0159 027 .0128 004 .0194 001 .0216 (mean .0164).
   Delivered Oct 19 night for upload with "Check novelty first" (9 checks left).
+- v3b RESULT (Oct 19 23:12 IST): NOT NOVEL, global 59.19, quality-gate 59.19 -> discarded. 2/10 checks used.
+- PAIR-COMBO MODEL (`research/c5/combo_crowd.py`, `mixls2.py`): best corr with any 2-member signed linear combo of
+  simple signals (corr ~= sqrt(m' G^-1 m) over the pair). Calibrated on all 10 site verdicts:
+  blocked v3b 55.5 (upbeta+negfund), v2 48.5, v7 45, v9 39, v11 42, v12 46, v15 14 | passed v5 63.8, v3 57.4.
+  Single-signal model could not separate (v3b 65.2). RULE: pair angle >= ~59-60 vs textbook pool + uploads + occ.
+- Consensus hypothesis: a broad blend (T2,X2,B,M,K + funding + lo) sits 44/60 deg from v2/v3b (site 56/59):
+  one strong "everything" board signal (e.g. a leader's learned model) could block both. cons_* refs cached.
+- Dead ends Oct 20 00:xx: full per-hour orthogonalisation vs textbook span kills edge (-0.008..-0.04); partial 0.7 not novel.
+  Pair-constrained optimum on 4 files was 35 deg from pure fundvol and fell to .0143 OOS. Exposure timing by trailing
+  PnL: no gain. Products of slow factors: no edge (|sh| <= .0095, mostly cost-driven).
