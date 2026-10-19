@@ -17,3 +17,10 @@ COMP={'T2':cl('T2'),'X2':cl('X2'),'B':cl('B'),'M':cl('M'),'K':cl('K'),
 COMP['pcbeta1']=lambda L: pc1abs(L)
 def mixfn(w):
     return lambda L: sum(wi*rk(COMP[k](L)) for k,wi in w.items() if wi>0.003)
+G2=gen()
+COMP.update({
+ 'lev168':lambda L: G2['lev_168'](L), 'npark168':lambda L: -G2['park_cc_168'](L), 'fundvol168':lambda L: G2['fundvol_168'](L),
+ 'fundac168':lambda L: G2['fund_ac_168'](L), 'flowvol168':lambda L: G2['flowvol_168'](L), 'flowshare168':lambda L: G2['flowshare_168'](L),
+ 'jump168':lambda L: G2['jump_168'](L), 'volratio168':lambda L: G2['volratio_168'](L), 'rngmkt720':lambda L: G2['rng_mktcorr_720'](L),
+ 'hilocorr168':lambda L: G2['hi_lo_corr_168'](L), 'pc1_720':lambda L: pc1abs(L,720,720), 'fundsign720':lambda L: -G2['fundsign_720'](L),
+})

@@ -22,8 +22,10 @@ def full_single(s):
         nm,A,G=build_pool(); P={n:A[i] for i,n in enumerate(nm)}
         for f in glob.glob('cache/gf_cmp_*.npy'): P[f[9:-4]]=np.load(f)
         _FULL=(list(P),np.stack([P[k] for k in P]).astype(np.float32))
-    n,A=_FULL; m=np.abs(np.einsum('ktd,td->k',A,s)/A.shape[1]); i=int(m.argmax())
-    return float(np.degrees(np.arccos(min(1,m[i])))),n[i]
+    n,A=_FULL; m=np.abs(np.einsum('ktd,td->k',A,s)/A.shape[1])
+    nov=np.array([x.startswith('cmp_') and x[4:] not in TEXTBOOK for x in n])
+    i=int(np.where(~nov,m,-1).argmax()); j=int(np.where(nov,m,-1).argmax())
+    return float(np.degrees(np.arccos(min(1,m[i])))),n[i],float(np.degrees(np.arccos(min(1,m[j])))),n[j]
 def pair_angle(s,names,A,G,top=30):
     T=A.shape[1]; m=np.einsum('ktd,td->k',A,s)/T
     single=np.degrees(np.arccos(min(1,np.abs(m).max()))); ks=names[int(np.abs(m).argmax())]
@@ -34,11 +36,12 @@ def pair_angle(s,names,A,G,top=30):
     return float(single),ks,float(np.degrees(np.arccos(min(1,best)))),bp
 if __name__=='__main__':
     tag,thr_pair,thr_single,iters,seed=sys.argv[1],float(sys.argv[2]),float(sys.argv[3]),int(sys.argv[4]),int(sys.argv[5])
+    THR_NOVEL=57.0
     M=Mix(tag); C=M.comps; K=len(C); names,A,G=build_pool(); rng=np.random.default_rng(seed)
     def obj(w):
-        e=M.edge(w); s=M.traj(w); _,_,a2,p2=pair_angle(s,names,A,G); a1,k1=full_single(s)
-        pen=max(0,thr_pair-a2)*0.003+max(0,thr_single-a1)*0.003
-        return e.mean()+0.5*e.min()-pen,e,a1,k1,a2,p2
+        e=M.edge(w); s=M.traj(w); _,_,a2,p2=pair_angle(s,names,A,G); a1,k1,an,kn=full_single(s)
+        pen=max(0,thr_pair-a2)*0.003+max(0,thr_single-a1)*0.003+max(0,THR_NOVEL-an)*0.003
+        return e.mean()+0.5*e.min()-pen,e,a1,k1+'|nov:%s %.1f'%(kn,an),a2,p2
     starts=[np.ones(K)/K]+[rng.dirichlet(np.ones(K)*0.7) for _ in range(5)]
     if len(sys.argv)>6:
         w0=pickle.load(open(sys.argv[6],'rb')); starts.append(np.array([w0.get(c,0) for c in C]))

@@ -4,15 +4,7 @@ import scr, nov; from clus import CL, cl; from lib import rk, ewm, dm
 from gen import gen
 CL['T2']=(['acsign_720','acsignlo_720','acsignhi_720','acsign_336','cov36_336','acsign_hilo_720','acsign2_720'],1)
 CL['X2']=(['xlead_720','xfollow_336','xfollowS_720','xlead72_720','xleadS_720','xfollowlo_336'],1)
-G=gen()
-COMP={'T2':cl('T2'),'X2':cl('X2'),'B':cl('B'),'M':cl('M'),'K':cl('K'),
-      'lev':lambda L: G['lev_720'](L),'fundvol':lambda L: G['fundvol_720'](L),'npark':lambda L: -G['park_cc_720'](L),
-      'jump':lambda L: G['jump_720'](L),'volratio':lambda L: G['volratio_720'](L),'negfund':lambda L: -L['fund_1'],
-      'lo336':lambda L: L['lo_336'],'mom3':lambda L: L['mom_3'],'flowshare':lambda L: G['flowshare_720'](L),
-      'hi1000':lambda L: L['hi_1000'],'vol168':lambda L: L['vol_168'],'skew36':lambda L: L['skew36_720'],'corrmkt168':lambda L: L['corrmkt_168'],
-      'momv30':lambda L: L['mom_30'],'upbeta':lambda L: L['upbeta_168'],'betaasym':lambda L: L['betaasym_336'],'maxret':lambda L: L['maxret_720'],
-      'rngmkt':lambda L: G['rng_mktcorr_168'](L),'pcbeta1':lambda L: G['pcbeta1_168'](L),'fundac':lambda L: G['fund_ac_720'](L),
-      'flowvol':lambda L: G['flowvol_720'](L),'f5slow':lambda L: L['f5_720'],'hilocorr':lambda L: G['hi_lo_corr_720'](L)}
+from comps import COMP
 FILES=[int(x) for x in sys.argv[1].split(',')]; tag=sys.argv[2]
 out={}
 for p in FILES:

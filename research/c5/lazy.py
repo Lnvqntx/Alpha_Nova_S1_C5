@@ -81,4 +81,13 @@ class Lazy(dict):
         if name=='fundchg': return B['fund']-ewm(B['fund'],W)
         if name=='flowtrend': return ewm(B['f5'],W)-ewm(B['f5'],4*W)
         if name=='flowprice': return ewm(rk(B['f5'])*-rk(r),W)
+        if name in ('gap','gapabs','gapcum','gapvol','gapcorr','gapsign','gapz'):
+            f2=np.nan_to_num(self.F[1].astype(np.float64)); g=f2-lag(r,1); g[0]=0
+            if name=='gap': return ewm(g,W)
+            if name=='gapabs': return ewm(np.abs(g),W)/(vol+1e-12)
+            if name=='gapcum': return ewm(g/(vol+1e-12),W)
+            if name=='gapvol': return np.sqrt(ewm(g*g,W))/(vol+1e-12)
+            if name=='gapsign': return ewm(np.sign(g),W)
+            if name=='gapz': return tsz(ewm(g,24),W)
+            return ewm(g*B['d1'],W)/np.sqrt(ewm(g*g,W)*ewm(B['d1']**2,W)+1e-18)
         raise KeyError(k)

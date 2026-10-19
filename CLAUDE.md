@@ -96,3 +96,12 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
 - Dead ends Oct 20 00:xx: full per-hour orthogonalisation vs textbook span kills edge (-0.008..-0.04); partial 0.7 not novel.
   Pair-constrained optimum on 4 files was 35 deg from pure fundvol and fell to .0143 OOS. Exposure timing by trailing
   PnL: no gain. Products of slow factors: no edge (|sh| <= .0095, mostly cost-driven).
+- Oct 20 night: FALSIFICATION insight (`research/c5/falsify.py`): the site reports the MINIMUM angle over the board, so any
+  reference closer to v2 than 56.38 or to v3b than 59.19 cannot be on the board -> pure T2/X2 (occT2/occX2) and the consensus
+  blends cons_core/cons_corefund/cons_all are NOT board members (a looser cousin is). Pair search excludes falsified directions.
+  Removing only the consensus direction per hour kills edge (edge ~= one consensus direction; board leaders are aligned with it).
+- `submissions/balanced_v4.py` (mixls3 seed 51, falsification-aware: pair>=59, single>=63, novel cmp>=57, prox v2/v3b>=62):
+  research 8 files .0133, untouched 8 files .0134 (no overfit). Class fixes: continuous jump count, quantised ranks (9 sig.
+  digits) -> padcheck2 (30 window x pad combos, with/without history) exact 0. Class novelty: single 66.8 (cons_bfund), novel
+  cmp 64.9, pair 60.7, v2 68.5, v3b 60.1, v5 83.4, demos 83.5/89.2. Gate label net z 15, ic z 75. runner val +0.0406.
+  Class 9-file WF: 031 .0128 016 .0115 024 .0132 008 .013 012 .0142 020 .0123 027 .0066 004 .0105 001 .0104 (mean .0116).
