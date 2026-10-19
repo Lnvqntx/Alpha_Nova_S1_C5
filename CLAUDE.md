@@ -64,3 +64,15 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   031 .0186 016 .0174 024 .0195 008 .0119 012 .0125 020 .0121 027 .0107 004 .0232 (mean .0157; v5 on 031 = .0025).
   Novelty: crowd nearest 71.3 (beta36_168@72), C4 uploads >= 79.9, v5 92.7, demo 88.5, demo_eng 89.5.
   Gate sim label: net z 7.2, ic z 55. padcheck exact 0; checks clean; train 5s, predict 1s.
+- v2 RESULT (Oct 19 19:46 IST): NOT NOVEL, global 56.38 deg, quality-gate 56.38 -> discarded. 1/10 checks used.
+  Crowd model (nearest 71.3) missed it again. v2 vs its own parts: T2 42, X2 38, B 69, M 78, K 78 -> only a T/X-type
+  signal can sit at 56 deg: someone on the board holds a cousin of trend persistence / lead-lag. Family OCCUPIED.
+  New references cached: gf_occv2, occT2, occX2, occT2X2, occTBMKX (rule: >= 68 deg to all of them).
+- Oct 19 night: wide search (gen.py, pair.py): no strong new single source. Leverage effect, funding vol/autocorr,
+  flow vol/share are novel but weak. Switched to MIXTURE OPTIMISATION (store.py / mixopt.py / mixls.py): maximise
+  4-file long-history Sharpe s.t. min angle >= 68 to crowd(106) + C4 uploads + occupied family. Seed-0 mixture
+  (16 comps) sel 0.0173, holdout(12,20,27,4) 0.0178, set3 (8 more files) 0.0174 -> no overfit.
+- `submissions/diversified_v3.py`: fixed seed-0 weights + XGB overlay (lam .4) on funding/flow/risk-structure ranks,
+  vt, span 24, EWMs truncated 3x span (chained look-back < 8760h). Class novelty: crowd 70.0, occv2 73.9, occ refs >= 68.3,
+  C4 uploads >= 76.6, demos 84.5. Gate label net z 13, ic z 71. padcheck exact (with and without history).
+  WF 031 0.018, 016 0.0159. Caveat: val-window (31 recent months, all blends) Sharpe -0.014; runner val -0.053.

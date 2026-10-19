@@ -5,7 +5,7 @@ from lib import dm
 from lazy import Lazy
 from harness import pnl
 WARM=6000
-REP={'v2':51.79,'v3':62.39,'v5':62.11,'v7':51.35,'v8':25.49,'v9':50.70,'v11':53.76,'v12':50.03,'v15':48.07}
+REP={'occv2':56.38,'occT2':0,'occX2':0,'occT2X2':0,'occTBMKX':0,'v2':51.79,'v3':62.39,'v5':62.11,'v7':51.35,'v8':25.49,'v9':50.70,'v11':53.76,'v12':50.03,'v15':48.07}
 _V=None; _G=None
 def val():
     global _V
