@@ -28,5 +28,6 @@ def screen(C, extra=None, sp=1, novelty=True):
         if novelty:
             g=lambda L,f=f: ewm(np.nan_to_num(f(L)),sp)
             gf,vs,o=nov.report(g); row['val']=round(vs,4); row['minref']=min(o.values()); row['near']=min(o,key=o.get)
+            import crowd5; nn=crowd5.near(gf,crowd5.load(),2); row['crowd']=nn[0][1]; row['cnear']=nn[0][0]+' / '+nn[1][0]+' '+str(nn[1][1])
         rows.append(row); print(pd.DataFrame([row]).to_string(index=False,header=len(rows)==1),flush=True)
     return pd.DataFrame(rows)
