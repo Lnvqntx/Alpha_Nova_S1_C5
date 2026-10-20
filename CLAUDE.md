@@ -116,3 +116,14 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   with funding/r36 projected out (balanced_v4e) z 9.3 but OOS negative; persistent-raw fast overlay (balanced_v4f)
   frontier on 031/016: (lam,lam_fast)=(1.0,0.6) z5.3 OOS.0084 | (1.0,1.2) z7.2 OOS.0034 | (0.5,0.9) z6.7 OOS.0058.
   No point with z>=7.5 and useful OOS. Fast-scale tricks also trade real edge for z. -> v4 core is gate-hostile.
+- Oct 20 recalibration (N=24, gate2 perm, null dumps): net z demo_eng 7.3 / C4 v5 7.3 (pass) | v4 3.7 / C4 v3 1.8 (fail).
+  Only net z separates (ratio, gross, ic, tail metrics all fail). v5 passed with NEGATIVE real net: what matters is that
+  permuted nulls lose ~-0.022 to costs. v4 core null = +0.010 (slow EWMs stay smooth when permuted -> spurious fit, no cost).
+  N=10 runs are unreliable (z 8.5 -> 4.4 at N=24); use N=24 only.
+- balanced_v4g frontier (v4 core fixed; fast XGB on persistent raw ranks, depth 4 / mc 200 / 100 rounds), N=24, OOS = mean 031+016:
+  proj_raw=False lam_fast 0.5 z4.4 .0113 | 1.0 z5.5 .0086 | 1.5 z6.4 .0060 ; proj_raw=True 0.5 z4.4 .0082 ; v4f (1.0,1.2) z7.2 .0034
+  smoothing fast output (ovf_span 48) -> z 2.5 (null memorises smooth target too); core de-tilt 1200 -> z 3.5-3.9 (null sd up);
+  fast added after core smoothing: span1 z12 OOS -.05, span4 z9.1 -.0075, span8 (0.25) z4.9 .0085, span12 (0.3) z4.6 .0098.
+  -> one trade-off line: ~+1 z costs ~.0025 OOS. No point clears z 7.5 with useful edge. Novelty with fast layer improves
+  (proj_raw=False: 1.0 single 66.2 / pair 62.4 / v3b 61.3; 1.5: 65.7 / 60.2 / 61.5).
+  Gate-failed signals are NOT on the board (C4: v5 accepted at ~30 deg from failed v3).
