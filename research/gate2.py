@@ -37,6 +37,7 @@ for k in range(N):
     else:
         Tp=pd.DataFrame(T.values[p],index=T.index,columns=T.columns); nulls.append(run(F,R,Tp))
 nulls=np.array(nulls)
+if os.environ.get('DUMP'): np.save(os.environ['DUMP'], np.vstack([real[None], nulls]))
 names=['net','gross','ic','net_tail','gross_tail','ic_tail']
 out={nm:(round(real[i],4), round(nulls[:,i].mean(),4), round(nulls[:,i].std(),4), round(((nulls[:,i]>=real[i]).sum()+1)/(N+1),3)) for i,nm in enumerate(names)}
 print(os.path.basename(path), mode, PARAMS, json.dumps(out))
