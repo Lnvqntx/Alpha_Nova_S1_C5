@@ -61,6 +61,7 @@ class BalancedBlendPredictor(Predictor):
         self.n_rounds_fast = 30
         self.ovf_span = 1
         self.proj_raw = True
+        self.core_detilt = 0
         self.booster_fast = None
         self.ovf_scale = 0.0
         self.booster = None
@@ -224,7 +225,10 @@ class BalancedBlendPredictor(Predictor):
         return np.clip((1.0 / disp) / self.scale_ref, 1.0 / self.scale_clip, self.scale_clip)
 
     def _core(self, C):
-        return sum(w * C[k] for k, w in self.weights.items() if w > 0)
+        c = sum(w * C[k] for k, w in self.weights.items() if w > 0)
+        if self.core_detilt > 1:
+            c = c - self._ewm(c, self.core_detilt)
+        return c
 
     def _overlay(self, C, core):
         import xgboost as xgb
