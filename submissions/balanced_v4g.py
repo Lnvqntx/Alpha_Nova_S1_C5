@@ -62,6 +62,8 @@ class BalancedBlendPredictor(Predictor):
         self.ovf_span = 1
         self.proj_raw = True
         self.core_detilt = 0
+        self.fast_after = False
+        self.fast_span = 1
         self.booster_fast = None
         self.ovf_scale = 0.0
         self.booster = None
@@ -333,7 +335,13 @@ class BalancedBlendPredictor(Predictor):
             base = core
             core = core + self.lam * self.ov_scale * self._overlay(C, base)
             if self.booster_fast is not None and self.lam_fast > 0:
-                core = core + self.lam_fast * self.ovf_scale * self._overlay_fast(self._fast_X(full), base)
-        s = self._ewm(core * self._scale(d), self.span)[n_hist:]
+                fast = self.lam_fast * self.ovf_scale * self._overlay_fast(self._fast_X(full), base)
+                if not self.fast_after:
+                    core = core + fast
+        sc = self._scale(d)
+        s = self._ewm(core * sc, self.span)
+        if self.fast_after and self.booster is not None and self.booster_fast is not None and self.lam_fast > 0:
+            s = s + self._ewm(fast * sc, self.fast_span)
+        s = s[n_hist:]
         s = s - s.mean(axis=1, keepdims=True)
         return pd.DataFrame(s, index=features.index, columns=cols).fillna(0.0)
