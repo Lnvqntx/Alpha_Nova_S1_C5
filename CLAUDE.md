@@ -128,4 +128,4 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   (proj_raw=False: 1.0 single 66.2 / pair 62.4 / v3b 61.3; 1.5: 65.7 / 60.2 / 61.5).
   Gate-failed signals are NOT on the board (C4: v5 accepted at ~30 deg from failed v3).
 - v5a (balanced_v5a.py, lam_fast 1.0) / v5b (lam_fast 1.5): runner de-mean PASS, val Sharpe .0341 / .0221; --full equity +0.199 / +0.144;
-  checks clean (padding 2e-14, pickle 0, determinism 0, no flat rows); padcheck2 worst 2e-14. Awaiting user decision (probe upload).
+  checks clean (padding 2e-14, pickle 0, determinism 0, no flat rows); padcheck2 worst 2e-14. User chose v5b. Delivered Oct 20 for upload with "Check novelty first" (sha256 ef21982b..., predictions identical to novelty-tested build). 7 checks left.
