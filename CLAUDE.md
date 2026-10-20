@@ -127,3 +127,5 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   -> one trade-off line: ~+1 z costs ~.0025 OOS. No point clears z 7.5 with useful edge. Novelty with fast layer improves
   (proj_raw=False: 1.0 single 66.2 / pair 62.4 / v3b 61.3; 1.5: 65.7 / 60.2 / 61.5).
   Gate-failed signals are NOT on the board (C4: v5 accepted at ~30 deg from failed v3).
+- v5a (balanced_v5a.py, lam_fast 1.0) / v5b (lam_fast 1.5): runner de-mean PASS, val Sharpe .0341 / .0221; --full equity +0.199 / +0.144;
+  checks clean (padding 2e-14, pickle 0, determinism 0, no flat rows); padcheck2 worst 2e-14. Awaiting user decision (probe upload).
