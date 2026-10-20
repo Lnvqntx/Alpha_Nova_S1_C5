@@ -60,6 +60,7 @@ class BalancedBlendPredictor(Predictor):
                          "reg_lambda": 5.0, "verbosity": 0, "nthread": 2, "seed": 7}
         self.n_rounds_fast = 30
         self.ovf_span = 1
+        self.proj_raw = True
         self.booster_fast = None
         self.ovf_scale = 0.0
         self.booster = None
@@ -251,7 +252,8 @@ class BalancedBlendPredictor(Predictor):
         ov = ov - ov.mean(axis=1, keepdims=True)
         ov = ov - self._ewm(ov, self.detilt_span)
         # remove, at every hour, the plain funding-level and plain 36h-move directions and the blend itself
-        Bm = np.stack([Xf[..., 0], Xf[..., 1], core - core.mean(axis=1, keepdims=True)], axis=-1)
+        cc = core - core.mean(axis=1, keepdims=True)
+        Bm = np.stack([Xf[..., 0], Xf[..., 1], cc], axis=-1) if self.proj_raw else cc[..., None]
         Bm = Bm - Bm.mean(axis=1, keepdims=True)
         BtB = np.einsum("tnk,tnl->tkl", Bm, Bm) + 1e-9 * np.eye(Bm.shape[-1])
         beta = np.linalg.solve(BtB, np.einsum("tnk,tn->tk", Bm, ov)[..., None])[..., 0]
