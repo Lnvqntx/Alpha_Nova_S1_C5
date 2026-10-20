@@ -105,3 +105,14 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   digits) -> padcheck2 (30 window x pad combos, with/without history) exact 0. Class novelty: single 66.8 (cons_bfund), novel
   cmp 64.9, pair 60.7, v2 68.5, v3b 60.1, v5 83.4, demos 83.5/89.2. Gate label net z 15, ic z 75. runner val +0.0406.
   Class 9-file WF: 031 .0128 016 .0115 024 .0132 008 .013 012 .0142 020 .0123 027 .0066 004 .0105 001 .0104 (mean .0116).
+- v4 RESULT (Oct 20 11:00 IST): NOVEL 65.69 (global = quality-gate) but OVERFITTED (gate). 3/10 checks used.
+  Falsification-aware novelty model VALIDATED (predicted pair 60.7 / single 66.8 -> site 65.69).
+- GATE calibration at N=24 (gate2 perm = rows permuted + target recomputed, in-sample NET Sharpe, z vs null):
+  demo_engineered 7.4 (pass), C4 v5 7.3 (pass), C4 v3 ~3.4 (fail), v4 ~4.2 (fail). Label-shuffle metrics and
+  out-of-sample-shuffle (gate3.py) do NOT separate the verdicts. N=6 estimates are badly overconfident (use N>=20).
+  Mechanism: passers' predictions are smooth on real rows but jumpy on permuted rows (raw/persistent features) ->
+  permuted nulls pay big costs. v4's core = long-window EWM stats, smooth on permuted rows too -> null ~ real.
+- Gate-fix attempts (all keep v4 core): stump overlay (depth1, min_child 50k) z 3.9@N20, OOS .0082; fast raw overlay
+  with funding/r36 projected out (balanced_v4e) z 9.3 but OOS negative; persistent-raw fast overlay (balanced_v4f)
+  frontier on 031/016: (lam,lam_fast)=(1.0,0.6) z5.3 OOS.0084 | (1.0,1.2) z7.2 OOS.0034 | (0.5,0.9) z6.7 OOS.0058.
+  No point with z>=7.5 and useful OOS. Fast-scale tricks also trade real edge for z. -> v4 core is gate-hostile.
