@@ -137,3 +137,7 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   (beats all nulls every month); v4 001 z1.0 (a null beats real) 004 1.4 016 2.4 027 2.8 | 008-024 4.3-5.7.
   -> v4's site failure is consistent with a pinned month like 001/004/016/027. 031 alone was the wrong test month.
   NEW RULE: candidate must beat all nulls with margin in EVERY scanned month (min z >= ~4, worst months 001/004/016/027).
+- v7 (balanced_v7.py = v4 core + demo-style timing model on same-hour ranks, causal de-tilt): GATE SOLVED in weak months
+  (c_t 1.0 demo-set: min z 5.3; c_t .5 proj: 5.4; nofund c_t 1.0 proj: 001 8.5 004 7.3 016 11.5 027 13.3) and nofund c_t 1.0
+  novelty single 69.3 / pair 65.4 / v3b 65.3. BUT OOS (031+016): core only +.0114; timing part has NEGATIVE edge
+  (nofund c1 -.018 on 4 files, c.5 -.0036, span 720 -.0058). Gate pass via negative-edge churny part = useless for test.

@@ -277,7 +277,8 @@ class BalancedBlendPredictor(Predictor):
         T, N, K = X.shape
         t = self.t_booster.predict(xgb.DMatrix(X[..., 2:].reshape(-1, K - 2))).reshape(T, N)
         t = self._ewm(t, self.t_span)
-        t = t - self._lag(self._ewm(t, self.t_detilt), 1)
+        if self.t_detilt > 1:
+            t = t - self._lag(self._ewm(t, self.t_detilt), 1)
         t = t - t.mean(axis=1, keepdims=True)
         if self.proj_t:
             Bm = np.stack([X[..., 0], X[..., 1]], axis=-1)
