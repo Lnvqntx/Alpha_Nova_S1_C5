@@ -282,9 +282,9 @@ class BalancedBlendPredictor(Predictor):
             t = t - self._lag(self._ewm(t, self.t_detilt), 1)
         t = t - t.mean(axis=1, keepdims=True)
         if self.proj_t:
-            Bm = np.stack([X[..., 0], X[..., 1]], axis=-1)
+            Bm = np.stack([X[..., 0], X[..., 1]], axis=-1) if self.proj_t != "fund" else X[..., :1]
             Bm = Bm - Bm.mean(axis=1, keepdims=True)
-            BtB = np.einsum("tnk,tnl->tkl", Bm, Bm) + 1e-9 * np.eye(2)
+            BtB = np.einsum("tnk,tnl->tkl", Bm, Bm) + 1e-9 * np.eye(Bm.shape[-1])
             beta = np.linalg.solve(BtB, np.einsum("tnk,tn->tk", Bm, t)[..., None])[..., 0]
             t = t - np.einsum("tnk,tk->tn", Bm, beta)
         return t
