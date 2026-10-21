@@ -59,6 +59,7 @@ class BalancedBlendPredictor(Predictor):
         # timing model: low-capacity XGB on same-hour cross-sectional ranks (no rolling windows),
         # smoothed, with the static per-asset tilt removed causally (slow mean of its own past output)
         self.c_t = 1.0
+        self.core_w = 1.0
         self.t_span = 120
         self.t_detilt = 2000
         self.proj_t = False
@@ -342,7 +343,7 @@ class BalancedBlendPredictor(Predictor):
     def predict(self, features: pd.DataFrame) -> pd.DataFrame:
         full, n_hist = self._with_history(features)
         C, cols, d = self._comps(full, self._need())
-        s = self._core_signal(C, d) / self.core_sd
+        s = self.core_w * self._core_signal(C, d) / self.core_sd
         if self.t_booster is not None and self.c_t > 0:
             s = s + self.c_t * self._timing(full) / self.t_sd
         s = s[n_hist:]
