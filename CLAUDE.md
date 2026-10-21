@@ -145,3 +145,8 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   v7 t_set=nofund, no projection, c_t 1.0: OOS 031 .0095 016 .0143 024 .0169 008 .0111 012 .0118 020 .0126 (6-file .0127,
   v4 core alone ~.0114); novelty single 68.2 / pair 63.2 / v3b 64.6 / v2 74.1 / demo 81.4 / demoeng 82.4.
   Gate weak months: 001 z2.7 004 3.0 016 4.7 027 3.1 — beats all 24 nulls (gaps +0.8..+3.0) but margin thin. Testing c_t 1.5/2.0.
+- v8 (`submissions/balanced_v8.py` = v4 core, lam 0, + nofund timing c_t 2.0): gate N=24 weak months 001 4.0 / 004 4.0 / 016 6.2 /
+  027 3.7; FULL N=100 on 027: 0/100 nulls beat real (z 4.4), 001: 0/100 (z 4.3). Novelty single 70.2 / pair 63.6 / v3b 72.2 /
+  v2 77.8 / v5 86.5 / demos ~80 (NB cache name gf_v8 collides with C4 v8 -> use gf_c5v8). OOS 031 .0065 016 .0128.
+  Checks clean (padding 2e-14, pickle 0, det 0, no flat), padcheck2 3e-14, de-mean PASS, val .0468; runner --full -0.024
+  (v4 -0.0099, v5b -0.0265; site ranks on long-history test, not --full). Delivered Oct 21 for upload with "Check novelty first".
