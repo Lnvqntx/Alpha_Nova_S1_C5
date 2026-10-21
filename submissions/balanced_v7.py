@@ -62,6 +62,7 @@ class BalancedBlendPredictor(Predictor):
         self.t_span = 120
         self.t_detilt = 2000
         self.proj_t = False
+        self.t_set = "demo"
         self.t_params = {"objective": "reg:squarederror", "max_depth": 2, "eta": 0.05,
                          "subsample": 0.8, "colsample_bytree": 0.8, "min_child_weight": 500,
                          "reg_lambda": 5.0, "verbosity": 0, "nthread": 2, "seed": 3}
@@ -263,13 +264,18 @@ class BalancedBlendPredictor(Predictor):
         cols = features["Feature.1"].columns
         g = {i: np.nan_to_num(features[f"Feature.{i}"][cols].values.astype(float)) for i in range(1, 7)}
         rk = self._rank
-        return np.stack([rk(g[6]), rk(g[1]), rk(g[1] - g[2]), rk(g[3] - g[4]), rk(g[1] - g[3]), rk(g[5])], axis=-1)
+        base = [rk(g[6]), rk(g[1])]
+        if self.t_set == "nofund":
+            X = [rk(g[1]), rk(g[1] - g[2]), rk(g[3] - g[4]), rk(g[1] - g[3]), rk(g[5])]
+        else:
+            X = [rk(g[6]), rk(g[1]), rk(g[1] - g[2]), rk(g[3] - g[4]), rk(g[1] - g[3]), rk(g[5])]
+        return np.stack(base + X, axis=-1)
 
     def _timing(self, features):
         import xgboost as xgb
         X = self._tX(features)
         T, N, K = X.shape
-        t = self.t_booster.predict(xgb.DMatrix(X.reshape(-1, K))).reshape(T, N)
+        t = self.t_booster.predict(xgb.DMatrix(X[..., 2:].reshape(-1, K - 2))).reshape(T, N)
         t = self._ewm(t, self.t_span)
         t = t - self._lag(self._ewm(t, self.t_detilt), 1)
         t = t - t.mean(axis=1, keepdims=True)
@@ -322,7 +328,7 @@ class BalancedBlendPredictor(Predictor):
         if self.c_t > 0:
             X = self._tX(features)
             it = np.arange(0, len(y), 2)
-            A = X[it].reshape(-1, X.shape[-1])
+            A = X[it][..., 2:].reshape(-1, X.shape[-1] - 2)
             yt = y[it].reshape(-1)
             ok = np.isfinite(yt) & np.isfinite(A).all(axis=1)
             if ok.sum() > 5000:
