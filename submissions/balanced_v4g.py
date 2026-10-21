@@ -63,6 +63,7 @@ class BalancedBlendPredictor(Predictor):
         self.proj_raw = True
         self.core_detilt = 0
         self.fast_after = False
+        self.raw_w = {}
         self.fast_span = 1
         self.booster_fast = None
         self.ovf_scale = 0.0
@@ -200,6 +201,9 @@ class BalancedBlendPredictor(Predictor):
             "hilocorr": lambda: rk(hilocorr(720)), "hilocorr168": lambda: rk(hilocorr(168)),
             "pcbeta1": lambda: rk(pc1(720, 168)), "pc1_720": lambda: rk(pc1(720, 720)),
             "negfund": lambda: rk(-fund),
+            "raw_absfd": lambda: rk(np.abs(fund - np.median(fund, axis=1, keepdims=True))),
+            "raw_absr": lambda: rk(np.abs(r)),
+            "raw_hilo": lambda: rk(hi + lo),
             "fundsign720": lambda: rk(-e(sg(fund), 720)),
             "lo336": lambda: rk(e(lo / vol, 336)),
             "hi1000": lambda: rk(e(hi / vol, 1000)),
@@ -219,7 +223,7 @@ class BalancedBlendPredictor(Predictor):
         return C, cols, d1
 
     def _need(self):
-        return sorted(set(k for k, w in self.weights.items() if w > 0) | set(self.ov_names))
+        return sorted(set(k for k, w in self.weights.items() if w > 0) | set(self.ov_names) | set(self.raw_w))
 
     def _scale(self, d):
         dd = d - d.mean(axis=1, keepdims=True)
@@ -228,6 +232,8 @@ class BalancedBlendPredictor(Predictor):
 
     def _core(self, C):
         c = sum(w * C[k] for k, w in self.weights.items() if w > 0)
+        for k, w in self.raw_w.items():
+            c = c + w * C[k]
         if self.core_detilt > 1:
             c = c - self._ewm(c, self.core_detilt)
         return c
