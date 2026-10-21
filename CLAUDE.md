@@ -129,3 +129,11 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   Gate-failed signals are NOT on the board (C4: v5 accepted at ~30 deg from failed v3).
 - v5a (balanced_v5a.py, lam_fast 1.0) / v5b (lam_fast 1.5): runner de-mean PASS, val Sharpe .0341 / .0221; --full equity +0.199 / +0.144;
   checks clean (padding 2e-14, pickle 0, determinism 0, no flat rows); padcheck2 worst 2e-14. User chose v5b. Delivered Oct 20 for upload with "Check novelty first" (sha256 ef21982b..., predictions identical to novelty-tested build). 7 checks left.
+- Oct 21 GATE DOCS (COMPETITION.md + demo_engineered.py docstring): gate = 100 label permutations on ONE pinned reference
+  month (training slice), p-value; demo passes at p~0.01 = 1/101 -> rule is effectively "real in-sample score beats ALL
+  100 shuffled retrains". Docs: rolling-window features inflate the null; demo recipe = same-hour ranks only, low capacity,
+  causal removal of static per-asset tilt (expanding mean of own past predictions).
+- Month scan (gate2 perm N=24 net, research/c5/gsum.py, dumps in scratch cal/): demo z 5.2-8.5 all months; C4 v5 3.2-10.9
+  (beats all nulls every month); v4 001 z1.0 (a null beats real) 004 1.4 016 2.4 027 2.8 | 008-024 4.3-5.7.
+  -> v4's site failure is consistent with a pinned month like 001/004/016/027. 031 alone was the wrong test month.
+  NEW RULE: candidate must beat all nulls with margin in EVERY scanned month (min z >= ~4, worst months 001/004/016/027).
