@@ -141,3 +141,7 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   (c_t 1.0 demo-set: min z 5.3; c_t .5 proj: 5.4; nofund c_t 1.0 proj: 001 8.5 004 7.3 016 11.5 027 13.3) and nofund c_t 1.0
   novelty single 69.3 / pair 65.4 / v3b 65.3. BUT OOS (031+016): core only +.0114; timing part has NEGATIVE edge
   (nofund c1 -.018 on 4 files, c.5 -.0036, span 720 -.0058). Gate pass via negative-edge churny part = useless for test.
+- Projection was what killed the timing part: demo-set timing standalone OOS +.0071 (031+016), nofund-projected -.0306.
+  v7 t_set=nofund, no projection, c_t 1.0: OOS 031 .0095 016 .0143 024 .0169 008 .0111 012 .0118 020 .0126 (6-file .0127,
+  v4 core alone ~.0114); novelty single 68.2 / pair 63.2 / v3b 64.6 / v2 74.1 / demo 81.4 / demoeng 82.4.
+  Gate weak months: 001 z2.7 004 3.0 016 4.7 027 3.1 — beats all 24 nulls (gaps +0.8..+3.0) but margin thin. Testing c_t 1.5/2.0.
