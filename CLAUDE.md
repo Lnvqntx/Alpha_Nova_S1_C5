@@ -160,6 +160,10 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   -> `submissions/balanced_v9.py` (c_t 0.4, proj_t, nofund, lam 0): FULL 100-shuffle gate 004 0/100 beat (z 5.1), 001 0/100
   (z 5.5). De-mean PASS, val .0177; checks clean (padding 4e-15, pickle 0, det 0, no flat); padcheck2 1.2e-14.
   Delivered Oct 29 night for upload with "Check novelty first" (5 checks left).
+- v9 RESULT (Oct 30 00:04 IST): ACCEPTED (OK), novel 63.91, rank #272, test Sharpe -0.0107, IC +0.0473, conc .1206,
+  validation -0.132. 1/20 slots, 6/10 checks used. Positive IC but negative Sharpe -> churn/cost from the timing part.
+  v9 is now ON THE BOARD: next candidate must be >= ~62 deg from v9. Angles to v9: smoother v9 4-7, v4 core 31.3, v8 41.5,
+  v7 variants 30-32, timing-only 73.4, v3b 63, v2 66, v5 85, demos 83-86 -> anything built on v4's core is blocked by v9.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
