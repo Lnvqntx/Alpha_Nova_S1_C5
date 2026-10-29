@@ -150,6 +150,14 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   v2 77.8 / v5 86.5 / demos ~80 (NB cache name gf_v8 collides with C4 v8 -> use gf_c5v8). OOS 031 .0065 016 .0128.
   Checks clean (padding 2e-14, pickle 0, det 0, no flat), padcheck2 3e-14, de-mean PASS, val .0468; runner --full -0.024
   (v4 -0.0099, v5b -0.0265; site ranks on long-history test, not --full). Delivered Oct 21 for upload with "Check novelty first".
+- v8 RESULT (Oct 22 08:51 IST): NOT NOVEL 39.02 -> discarded. 5/10 checks used. Novelty model said pair 63.6: big miss.
+  v8 is 34.9 deg from its own timing part (nofund demo-style, unprojected) and 59.3 from v4 -> blocker most likely a
+  demo-style same-hour-rank model on the board. New season map Oct 29: 2252 signals (2001 on Oct 19).
+  Leaders Oct 29: 0.0274 / 0.0272 / 0.0261. Discussion: training target's last ~120 rows embed test-period returns
+  (look-ahead; we do NOT use it); #1's IC .0673 / conc .1473 matches that fingerprint.
+- Oct 29: projected timing (nofund, proj_t, lam 0): c .25 min z 3.1 OOS +.004 | c .4 min z 4.3 OOS -.0006 | c .5 min z 5.0
+  OOS -.0034. Angles: pj40 vs timing-only 73.4, vs v4 31.3, vs v8 41.5; pair 59.3 single 66.3 v3b 63.0 (v4-like).
+  -> `submissions/balanced_v9.py` (c_t 0.4, proj_t, nofund, lam 0): 100-shuffle gate on 004/001 + checks running.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
