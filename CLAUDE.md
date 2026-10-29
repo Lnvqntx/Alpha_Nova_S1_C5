@@ -164,6 +164,13 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   validation -0.132. 1/20 slots, 6/10 checks used. Positive IC but negative Sharpe -> churn/cost from the timing part.
   v9 is now ON THE BOARD: next candidate must be >= ~62 deg from v9. Angles to v9: smoother v9 4-7, v4 core 31.3, v8 41.5,
   v7 variants 30-32, timing-only 73.4, v3b 63, v2 66, v5 85, demos 83-86 -> anything built on v4's core is blocked by v9.
+- Oct 30: mixls4 (sh2, constrained >=78 from v9 / 75 from v4 / 62 from v8 / 60 from timing-only) -> mixture X2 .227, jump .266,
+  pc1_720 .164, pcbeta1 .123, K .111, fundac .052, npark168 .02, fundac168 .019, B .018 (store 8-file .0122).
+  `submissions/balanced_v10.py` = that core + timing part. Class core vs v9 64.9. v9-style timing (nofund proj c.4): v9 59.9
+  (too close), gate min z 5.2. t_set=alt (g1-g2, g3-g4, g1-g3, f5, g1-g4): proj -> v9 63.1 pair 61.6, gate min z 4.9,
+  OOS -0.0052 (031 .0031 016 -.004 024 -.0088 008 -.0111). Core alone .0096. alt UNPROJECTED c.4: OOS +.0111, novelty same
+  (v9 63.1, v8 70.6, tnf 83.1), gate 001 z2.2 (a null beats real). c.7: OOS .0096, gate 001 2.8 004 5.4 016 6.0 027 4.8,
+  novelty pair 62.7 v9 63.2 v8 67.7. c1.0: OOS .0084, gate 001 3.2, pair 62.0, single 74.4 (Z2000_f5). Month 001 binding.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:

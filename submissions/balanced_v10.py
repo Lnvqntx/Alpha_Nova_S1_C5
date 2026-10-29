@@ -61,6 +61,7 @@ class BalancedBlendPredictor(Predictor):
         # smoothed, with the static per-asset tilt removed causally (slow mean of its own past output)
         self.c_t = 0.4
         self.core_w = 1.0
+        self.core_detilt = 0
         self.t_span = 120
         self.t_detilt = 2000
         self.proj_t = True
@@ -304,7 +305,10 @@ class BalancedBlendPredictor(Predictor):
         core = self._core(C)
         if self.booster is not None and self.lam > 0:
             core = core + self.lam * self.ov_scale * self._overlay(C, core)
-        return self._ewm(core * self._scale(d), self.span)
+        out = self._ewm(core * self._scale(d), self.span)
+        if self.core_detilt > 1:
+            out = out - self._lag(self._ewm(out, self.core_detilt), 1)
+        return out
 
     # ------------------------------------------------------------------ API
     def generate_features(self, features: pd.DataFrame) -> None:
