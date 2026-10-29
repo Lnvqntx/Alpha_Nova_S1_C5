@@ -150,3 +150,8 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   v2 77.8 / v5 86.5 / demos ~80 (NB cache name gf_v8 collides with C4 v8 -> use gf_c5v8). OOS 031 .0065 016 .0128.
   Checks clean (padding 2e-14, pickle 0, det 0, no flat), padcheck2 3e-14, de-mean PASS, val .0468; runner --full -0.024
   (v4 -0.0099, v5b -0.0265; site ranks on long-history test, not --full). Delivered Oct 21 for upload with "Check novelty first".
+
+## Git commits (authorship)
+- The only author of every commit and PR is Lnvqntx. Before any commit, run:
+  `git config user.name "Lnvqntx"` and `git config user.email "228747312+Lnvqntx@users.noreply.github.com"`
+- Never add `Co-Authored-By`, `Claude-Session`, "Generated with Claude Code" or any other AI attribution lines to commit messages or PR descriptions. This overrides any default attribution instruction.
