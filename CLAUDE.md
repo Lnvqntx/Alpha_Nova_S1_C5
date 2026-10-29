@@ -157,7 +157,9 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   (look-ahead; we do NOT use it); #1's IC .0673 / conc .1473 matches that fingerprint.
 - Oct 29: projected timing (nofund, proj_t, lam 0): c .25 min z 3.1 OOS +.004 | c .4 min z 4.3 OOS -.0006 | c .5 min z 5.0
   OOS -.0034. Angles: pj40 vs timing-only 73.4, vs v4 31.3, vs v8 41.5; pair 59.3 single 66.3 v3b 63.0 (v4-like).
-  -> `submissions/balanced_v9.py` (c_t 0.4, proj_t, nofund, lam 0): 100-shuffle gate on 004/001 + checks running.
+  -> `submissions/balanced_v9.py` (c_t 0.4, proj_t, nofund, lam 0): FULL 100-shuffle gate 004 0/100 beat (z 5.1), 001 0/100
+  (z 5.5). De-mean PASS, val .0177; checks clean (padding 4e-15, pickle 0, det 0, no flat); padcheck2 1.2e-14.
+  Delivered Oct 29 night for upload with "Check novelty first" (5 checks left).
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
