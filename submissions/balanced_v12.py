@@ -64,6 +64,7 @@ class BalancedBlendPredictor(Predictor):
         self.t_detilt = 2000
         self.proj_t = False
         self.t_set = "alt"
+        self.proj_smooth = False
         self.t_params = {"objective": "reg:squarederror", "max_depth": 2, "eta": 0.05,
                          "subsample": 0.8, "colsample_bytree": 0.8, "min_child_weight": 500,
                          "reg_lambda": 5.0, "verbosity": 0, "nthread": 2, "seed": 3}
@@ -295,6 +296,8 @@ class BalancedBlendPredictor(Predictor):
         t = t - t.mean(axis=1, keepdims=True)
         if self.proj_t:
             Bm = np.stack([X[..., 0], X[..., 1]], axis=-1) if self.proj_t != "fund" else X[..., :1]
+            if self.proj_smooth:
+                Bm = self._ewm(Bm, self.t_span)
             Bm = Bm - Bm.mean(axis=1, keepdims=True)
             BtB = np.einsum("tnk,tnl->tkl", Bm, Bm) + 1e-9 * np.eye(Bm.shape[-1])
             beta = np.linalg.solve(BtB, np.einsum("tnk,tn->tk", Bm, t)[..., None])[..., 0]
