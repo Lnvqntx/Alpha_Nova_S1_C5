@@ -184,6 +184,10 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   C4 v5 gross .0114 | 5bp .0031 (C4 site .0035) ; v4 gross .0174 | 5bp .0129 | 10bp .0085 | 20bp -.0003.
   Turnover/exposure per hour: v4 .016, C4v5 .026, v9 .053, v11 .062. => C5 site cost is effectively >= 10bp
   ("additional execution-cost adjustments" in docs). Timing part's churn is what sinks v9/v11. Optimise net at 10-15bp.
+  Smoother timing on v11: t_span 480 -> 10bp .0031 (to/exp .027); 1000 -> 10bp .0057 / 15bp .0008 (to/exp .019).
+  v11 core alone (c_t 0): gross .0176 5bp .0138 10bp .0100 15bp .0063 (to/exp .012). BUT v11 core is 43.9 deg from v11 and
+  v4 core 31.3 from v9 -> both good cores are blocked by our own accepted signals. mixls5: new mixture at 12bp cost,
+  >=74 from v9/v11, >=66 from v10core/v4, >=62 from v8/tnf/talt.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
