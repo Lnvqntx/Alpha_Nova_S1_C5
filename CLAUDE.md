@@ -179,6 +179,11 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   validation -0.0427. v9 now #287 (test -0.0109, IC .0478). 2/20 slots, 7/10 checks used (3 left).
   LOCAL EDGE PROXY BROKEN: fw (last 33k rows, 4 files) said v9 ~-0.0006 / v11 +0.0071, site -0.0109 / -0.0187.
   C4 v5 local .0016 vs site .0035 matched. Next: calibrate local proxy against site before any upload.
+- Oct 30 CALIBRATION (research/c5/calib.py, file 031, last 33k rows, gross PnL + turnover stored): Sharpe at cost c:
+  v9 gross .0162 | 5bp .0026 | 10bp -0.0109 (= SITE -0.0109 exactly) ; v11 gross .0178 | 5bp .0043 | 10bp -0.0093 (site -0.0187)
+  C4 v5 gross .0114 | 5bp .0031 (C4 site .0035) ; v4 gross .0174 | 5bp .0129 | 10bp .0085 | 20bp -.0003.
+  Turnover/exposure per hour: v4 .016, C4v5 .026, v9 .053, v11 .062. => C5 site cost is effectively >= 10bp
+  ("additional execution-cost adjustments" in docs). Timing part's churn is what sinks v9/v11. Optimise net at 10-15bp.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
