@@ -188,6 +188,12 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   v11 core alone (c_t 0): gross .0176 5bp .0138 10bp .0100 15bp .0063 (to/exp .012). BUT v11 core is 43.9 deg from v11 and
   v4 core 31.3 from v9 -> both good cores are blocked by our own accepted signals. mixls5: new mixture at 12bp cost,
   >=74 from v9/v11, >=66 from v10core/v4, >=62 from v8/tnf/talt.
+- Oct 30 v12 (mixls5 core: lev168 .204, fundvol168 .22, pc1_720 .242, npark .115, K .083, npark168 .083, hi1000 .033, lev .02):
+  core alone 10bp .0039; core vs v11 70.6 / v9 68.9. Timing options: talt ts1000 -> v11 58.2 (too close); alt proj ts1000 ->
+  gate z 11+ but 10bp -0.037 (hourly projection churn); proj_smooth -> 10bp .0017, gate 001 2.2, v11 60.2.
+  t_set=persist (rk g6, g1, g3, g4, |g1|, |fund dev|; proj g1/g6 smoothed): ts240 gate 001 5.3 / 027 10.3, 10bp -0.0010;
+  ts600: 10bp +0.0063 (gross .0142, 5bp .0103); novelty single 69.1 / pair 59.4 (Z2000_fund) / v9 74.0 / v11 75.2 / v8 79.3 /
+  tnf 87.3 / v3b 65.7 / v2 81.6 / v5 86.6 / demos 81-85. Gate for ts600 running.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
