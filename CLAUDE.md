@@ -171,6 +171,10 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   OOS -0.0052 (031 .0031 016 -.004 024 -.0088 008 -.0111). Core alone .0096. alt UNPROJECTED c.4: OOS +.0111, novelty same
   (v9 63.1, v8 70.6, tnf 83.1), gate 001 z2.2 (a null beats real). c.7: OOS .0096, gate 001 2.8 004 5.4 016 6.0 027 4.8,
   novelty pair 62.7 v9 63.2 v8 67.7. c1.0: OOS .0084, gate 001 3.2, pair 62.0, single 74.4 (Z2000_f5). Month 001 binding.
+  c1.5: N=100 on 001 0/100 beat (z 3.7); 027 z 5.2; OOS 031 .0042 016 .0103 024 .0136 008 .0003 (mean .0071); novelty single 71.3 /
+  pair 62.0 / v9 65.6 / v8 64.0 / tnf 72.3 / v3b 67.4 / v2 69.7 / demos ~85. Core de-tilt 2000 did not help 001 (z 2.5).
+  -> `submissions/balanced_v11.py` (alt unprojected c_t 1.5): de-mean PASS, val -0.0308, --full -0.0347; checks clean
+  (padding 1.5e-14, pickle 0, det 0, no flat); padcheck2 2.6e-14; identical to novelty-tested build. Delivered Oct 30.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
