@@ -175,6 +175,10 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   pair 62.0 / v9 65.6 / v8 64.0 / tnf 72.3 / v3b 67.4 / v2 69.7 / demos ~85. Core de-tilt 2000 did not help 001 (z 2.5).
   -> `submissions/balanced_v11.py` (alt unprojected c_t 1.5): de-mean PASS, val -0.0308, --full -0.0347; checks clean
   (padding 1.5e-14, pickle 0, det 0, no flat); padcheck2 2.6e-14; identical to novelty-tested build. Delivered Oct 30.
+- v11 RESULT (Oct 30 11:10 IST upload): ACCEPTED (OK), novel 65.24, rank #341, test -0.0187, IC .0086, conc .0988,
+  validation -0.0427. v9 now #287 (test -0.0109, IC .0478). 2/20 slots, 7/10 checks used (3 left).
+  LOCAL EDGE PROXY BROKEN: fw (last 33k rows, 4 files) said v9 ~-0.0006 / v11 +0.0071, site -0.0109 / -0.0187.
+  C4 v5 local .0016 vs site .0035 matched. Next: calibrate local proxy against site before any upload.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
