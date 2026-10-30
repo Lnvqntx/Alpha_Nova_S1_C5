@@ -275,7 +275,10 @@ class BalancedBlendPredictor(Predictor):
         g = {i: np.nan_to_num(features[f"Feature.{i}"][cols].values.astype(float)) for i in range(1, 7)}
         rk = self._rank
         base = [rk(g[6]), rk(g[1])]
-        if self.t_set == "alt2":
+        if self.t_set == "persist":
+            fd = g[6] - np.median(g[6], axis=1, keepdims=True)
+            X = [rk(g[6]), rk(g[1]), rk(g[3]), rk(g[4]), rk(np.abs(g[1])), rk(np.abs(fd))]
+        elif self.t_set == "alt2":
             X = [rk(g[3] - g[4]), rk(g[5]), rk(g[1] - g[4]), rk(np.abs(g[1] - g[2]))]
         elif self.t_set == "alt":
             X = [rk(g[1] - g[2]), rk(g[3] - g[4]), rk(g[1] - g[3]), rk(g[5]), rk(g[1] - g[4])]
