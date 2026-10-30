@@ -194,6 +194,9 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   t_set=persist (rk g6, g1, g3, g4, |g1|, |fund dev|; proj g1/g6 smoothed): ts240 gate 001 5.3 / 027 10.3, 10bp -0.0010;
   ts600: 10bp +0.0063 (gross .0142, 5bp .0103); novelty single 69.1 / pair 59.4 (Z2000_fund) / v9 74.0 / v11 75.2 / v8 79.3 /
   tnf 87.3 / v3b 65.7 / v2 81.6 / v5 86.6 / demos 81-85. Gate for ts600 running.
+  ts600 gate N=24: 001 4.0 / 004 4.8 / 016 3.8 / 027 5.8 (all nulls beaten); 10bp: 031 .0063 016 .0067 024 -.0044 008 .0077 (mean .0041).
+  -> `submissions/balanced_v13.py` (persist ts600): FULL N=100 016 0/100 (z 4.4), 001 0/100 (z 3.9). De-mean PASS, val -0.0148;
+  checks clean (padding 7e-14, pickle 0, det 0, no flat); padcheck2 5.5e-14; identical to novelty-tested build. Delivered Oct 30.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
