@@ -207,6 +207,11 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   core alone 10bp .0088, pair 60.7, v13 71.5. + persist (funding) timing: 10bp .0102 but v13 45 / pair 55.8 -> out.
   + persist_nf c1.5: 10bp .0028, pair 56.1, gate 001 4.1 016 4.6; c0.8: 10bp .0062, pair 56.4 (cons_core+upbeta), single 63.3
   (cmp_B), v3b 58.6, v13 65.7, gate 001 3.8 016 4.9. Testing core without upbeta/vol168.
+  v15b/v16 (core without upbeta/vol168: T2 .046 X2 .177 K .105 lev .058 lev168 .202 fundac168 .271 rngmkt720 .041; persist_nf c0.8):
+  novelty single 70.1 / pair 62.4 / nov-cmp 58.5 / v3b 59.9 / v13 66.9 / v9 71.1 / v11 73.2 / tpersist 80.8 / v8 76.6.
+  10bp: 031 .0045 016 .0128 024 .0016 008 .0152 (mean .0085). Gate N=24: 001 3.9 004 5.0 016 4.8 027 3.7; FULL N=100 001 0/100
+  (z 3.9), 027 0/100 (z 3.9). De-mean PASS, val -0.0314; checks clean (padding 3e-14, pickle 0, det 0, no flat); padcheck2 3.9e-14.
+  -> `submissions/balanced_v16.py` delivered Oct 31 evening (2 checks left).
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
