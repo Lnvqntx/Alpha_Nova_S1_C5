@@ -197,6 +197,9 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   ts600 gate N=24: 001 4.0 / 004 4.8 / 016 3.8 / 027 5.8 (all nulls beaten); 10bp: 031 .0063 016 .0067 024 -.0044 008 .0077 (mean .0041).
   -> `submissions/balanced_v13.py` (persist ts600): FULL N=100 016 0/100 (z 4.4), 001 0/100 (z 3.9). De-mean PASS, val -0.0148;
   checks clean (padding 7e-14, pickle 0, det 0, no flat); padcheck2 5.5e-14; identical to novelty-tested build. Delivered Oct 30.
+- v13 RESULT (Oct 30 17:33 IST upload): NOT NOVEL 52.15 -> discarded. 8/10 checks used (2 left). Blocker almost surely a
+  funding-history signal (board-model nearest pair was Z2000_fund 59.4). Funding is crowded in every form (C4 v12 too).
+  Next: v14 = v13 with funding removed from the timing inputs (persist set without g6 / |fund dev|).
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
