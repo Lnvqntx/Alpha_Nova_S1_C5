@@ -202,6 +202,11 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
   Next: v14 = v13 with funding removed from the timing inputs (persist set without g6 / |fund dev|).
   v14 test (persist_nf: g1, g3, g4, |g1|, g3+g4; proj smoothed): ts600 10bp -0.0016, gate 001 3.5 / 016 4.4; ts1000 10bp -0.0005.
   Novelty worse: pair 57.7 / 55.8 (beta36), v13 45 deg. Funding carried v13's edge. Not uploaded (2 checks kept).
+- Oct 31 mixls6 (adds v13 / its timing / v12 core as refs): core T2 .046 X2 .177 K .105 lev .058 vol168 .068 upbeta .029 lev168 .202
+  fundac168 .271 rngmkt720 .041 (store 12bp mean .0076, all 8 files >= .0040). `submissions/balanced_v15.py`.
+  core alone 10bp .0088, pair 60.7, v13 71.5. + persist (funding) timing: 10bp .0102 but v13 45 / pair 55.8 -> out.
+  + persist_nf c1.5: 10bp .0028, pair 56.1, gate 001 4.1 016 4.6; c0.8: 10bp .0062, pair 56.4 (cons_core+upbeta), single 63.3
+  (cmp_B), v3b 58.6, v13 65.7, gate 001 3.8 016 4.9. Testing core without upbeta/vol168.
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
