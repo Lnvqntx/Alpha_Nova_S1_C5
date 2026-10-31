@@ -200,6 +200,8 @@ byte-identical to C4. Hourly season city map: `signal_db/season_cities_<date>.pa
 - v13 RESULT (Oct 30 17:33 IST upload): NOT NOVEL 52.15 -> discarded. 8/10 checks used (2 left). Blocker almost surely a
   funding-history signal (board-model nearest pair was Z2000_fund 59.4). Funding is crowded in every form (C4 v12 too).
   Next: v14 = v13 with funding removed from the timing inputs (persist set without g6 / |fund dev|).
+  v14 test (persist_nf: g1, g3, g4, |g1|, g3+g4; proj smoothed): ts600 10bp -0.0016, gate 001 3.5 / 016 4.4; ts1000 10bp -0.0005.
+  Novelty worse: pair 57.7 / 55.8 (beta36), v13 45 deg. Funding carried v13's edge. Not uploaded (2 checks kept).
 
 ## Git commits (authorship)
 - The only author of every commit and PR is Lnvqntx. Before any commit, run:
