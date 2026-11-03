@@ -1,4 +1,4 @@
-# Bi-weekly Cross-Sectional Signal Forecasting — Season 1
+# Bi-weekly Cross-Sectional Signal Forecasting — Season 1 Cycle 5
 
 Forecast a deliberately hard, undisclosed cross-sectional target.
 Read `COMPETITION.md` for the rules and prize structure — this file gets you running.
